@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="军哥懂保 · 全域保险专家 - 10年保险行业经验，服务客户1000+，经手理赔200+">
+    <meta name="keywords" content="军哥懂保,保险,理赔,健康险,团体险,四川泸州">
+    <meta name="author" content="军哥懂保">
+    <title>🚀 军哥懂保 · 全域保险专家</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+</head>
+<body>
+    <!-- 星空背景画布 -->
+    <canvas id="starCanvas"></canvas>
+    
+    <!-- 星云背景 -->
+    <div class="nebula nebula-1"></div>
+    <div class="nebula nebula-2"></div>
+    
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-inner">
+            <div class="nav-brand">🚀 军哥懂保</div>
+            <ul class="nav-links">
+                <!-- 动态生成 -->
+            </ul>
+            <a href="javascript:void(0)" class="nav-admin-btn" onclick="openAdmin()">⚙️ 管理</a>
+            <button class="nav-hamburger" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+    
+    <!-- 主容器 -->
+    <div class="main-container">
+        
+        <!-- 首页 -->
+        <section class="page-panel active" id="page-home">
+            <!-- 动态内容 -->
+        </section>
+        
+        <!-- 人生故事 -->
+        <section class="page-panel" id="page-story">
+            <!-- 动态内容 -->
+        </section>
+        
+        <!-- 荣誉相册 -->
+        <section class="page-panel" id="page-honor">
+            <!-- 动态内容 -->
+        </section>
+        
+        <!-- 案例展示 -->
+        <section class="page-panel" id="page-cases">
+            <!-- 动态内容 -->
+        </section>
+        
+        <!-- 服务领域 -->
+        <section class="page-panel" id="page-industry">
+            <!-- 动态内容 -->
+        </section>
+        
+        <!-- 客户评价 -->
+        <section class="page-panel" id="page-chat">
+            <!-- 动态内容 -->
+        </section>
+        
+        <!-- 未来规划 -->
+        <section class="page-panel" id="page-future">
+            <!-- 动态内容 -->
+        </section>
+        
+        <!-- 联系方式 -->
+        <section class="page-panel" id="page-contact">
+            <!-- 动态内容 -->
+        </section>
+        
+        <!-- 页脚 -->
+        <footer class="site-footer">
+            <p>© 2026 军哥懂保 · 全域保险专家 | 10年经验 · 1000+客户 · 200+理赔</p>
+            <p style="margin-top: 6px;">中国平安人寿 · 四川省健康险团体险会长 | 微信号：xunijiayuan</p>
+            <p style="margin-top: 6px;color:var(--accent-cyan);">作者：军哥懂保 · 设计版本 v3.0 · 保险专业内容整合版</p>
+            <p style="margin-top: 4px;color:var(--text-muted);">文件大小：约 45KB · 上次更新：2026-07-29 · 技术支持：AI智能辅助</p>
+        </footer>
+    </div>
+    
+    <!-- 管理后台 -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-topbar">
+            <h3>⚙️ 管理后台</h3>
+            <div class="btn-group">
+                <button class="admin-btn" onclick="exportData()">📤 导出数据</button>
+                <button class="admin-btn gold" onclick="if(confirm('确定重置为默认数据？')){localStorage.removeItem('jungedongbao_site_data_v2');siteData=loadData();renderSite();closeAdmin();showToast('✓ 已重置');}">🔄 重置数据</button>
+                <button class="admin-btn primary" onclick="closeAdmin()">✕ 关闭</button>
+            </div>
+        </div>
+        <div class="admin-body">
+            <div class="admin-sidebar">
+                <button class="section-tab active" data-section="site" onclick="renderAdminSection('site')">🏠 基础设置</button>
+                <button class="section-tab" data-section="about" onclick="renderAdminSection('about')">👤 个人介绍</button>
+                <button class="section-tab" data-section="honors" onclick="renderAdminSection('honors')">🏆 荣誉资质</button>
+                <button class="section-tab" data-section="cases" onclick="renderAdminSection('cases')">📋 成功案例</button>
+                <button class="section-tab" data-section="industry" onclick="renderAdminSection('industry')">🏢 服务领域</button>
+                <button class="section-tab" data-section="chats" onclick="renderAdminSection('chats')">💬 客户评价</button>
+                <button class="section-tab" data-section="future" onclick="renderAdminSection('future')">🎯 服务承诺</button>
+                <button class="section-tab" data-section="contact" onclick="renderAdminSection('contact')">📇 联系方式</button>
+                <button class="section-tab" data-section="image" onclick="renderAdminSection('image')">🖼️ 图片管理</button>
+                <button class="section-tab" data-section="share" onclick="renderAdminSection('share')">🎁 分享模板</button>
+            </div>
+            <div class="admin-content" id="adminContent">
+                <!-- 动态内容 -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- 脚本加载顺序：数据 -> 渲染 -> 管理 -->
+    <script src="app.js"></script>
+    <script src="render.js"></script>
+    <script src="admin.js"></script>
+    
+    <script>
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            initStarCanvas();
+            renderSite();
+            switchPage('home');
+            console.log('🚀 军哥懂保个人网站已启动');
+            console.log('💡 点击右上角 ⚙️ 管理 进入后台编辑模式');
+        });
+        
+        // 防止管理后台的Tab切换按钮被阻止
+        document.querySelectorAll('.section-tab').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                renderAdminSection(btn.dataset.section);
+            });
+        });
+    </script>
+</body>
+</html>
